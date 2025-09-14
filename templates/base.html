@@ -1,0 +1,72 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dulcería Lilis</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+  <!-- Estilos mínimos para el botón de logout si aún no los tienes en styles.css -->
+  <style>
+    .btn-logout{
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background: linear-gradient(90deg, #d94b4b 60%, #f6c6cb 100%);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 6px 16px rgba(217,75,75,0.12);
+      transition: transform .12s ease, box-shadow .12s ease;
+      margin-left:10px;
+    }
+    .btn-logout:hover{ transform:translateY(-2px); box-shadow:0 10px 22px rgba(217,75,75,0.18); }
+    .site-nav a { color: inherit; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="site-container">
+    <header class="site-nav">
+      <div class="logo">
+        <img src="{% static 'images/logo.jpg' %}" alt="Logo Dulcería Lilis">
+      </div>
+
+      <div class="title">DULCERÍA LILIS</div>
+
+      <div class="welcome">
+        {% if user.is_authenticated %}
+          <div style="margin-bottom:6px;">
+            Bienvenido,<br><strong>{{ user.username }}</strong>
+          </div>
+
+          {# Formulario POST para cerrar sesión - incluye csrf_token #}
+          <form method="post" action="{% url 'logout' %}" style="display:inline; margin:0; padding:0;">
+            {% csrf_token %}
+            <button type="submit" class="btn-logout" aria-label="Cerrar sesión">Cerrar sesión</button>
+          </form>
+
+        {% else %}
+          <a href="{% url 'login' %}">Ingresar</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <main>
+      {# Mensajes de Django (success, info, warning, error) #}
+      {% if messages %}
+        <ul style="list-style:none; padding:0; margin:12px 18px;">
+          {% for message in messages %}
+            <li class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+              {{ message }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

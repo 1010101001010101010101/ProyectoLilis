@@ -1,0 +1,540 @@
+:root {
+  --logo-image: url("../images/logo.jpg");
+  --bg-image: url("../images/fondo.jpg"); /* Agrega la variable de fondo */
+  --pastel-pink: rgba(255, 223, 230, 0.9);
+  --pastel-cream: #FFF8F6;
+  --muted-rose: #F6C6CB;
+  --accent-red: #d94b4b;
+  --text-dark: #0b0b0b;
+  --radius-lg: 14px;
+  --shadow-soft: 0 10px 30px rgba(12,12,12,0.12);
+}
+
+
+/* Fondo difuminado */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text-dark);
+  background: #ffffff27;
+}
+
+/* Layer difuminado detrás de todo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../images/fondo.jpg") center center / cover no-repeat;
+  opacity: 1;
+}
+
+/* Overlay suave para bajar contraste del fondo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.20), rgba(255,250,250,0.45));
+  z-index: -1;
+}
+
+/* Contenedor principal */
+.site-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAV mejorado */
+.site-nav {
+  display: grid;
+  grid-template-columns: 70px 1fr 180px;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 38px;
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(7px) brightness(1.05);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: 0 8px 32px rgba(12,12,12,0.13);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Logo a la izquierda */
+.site-nav .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-nav .logo img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+  border: 2px solid rgba(255,255,255,0.55);
+  background: #fff8f6;
+}
+
+/* Título centrado */
+.site-nav .title {
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 26px;
+  color: #d94b4b;
+  text-transform: uppercase;
+  font-family: 'Segoe UI', Inter, Arial, sans-serif;
+  text-shadow: 0 2px 12px rgba(217,75,75,0.08);
+}
+
+/* Bienvenida a la derecha */
+.site-nav .welcome {
+  text-align: right;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #6c3a3a;
+  background: rgba(255,255,255,0.65);
+  padding: 6px 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(246,198,203,0.10);
+}
+
+.site-nav .welcome strong {
+  display: block;
+  font-size: 1.1rem;
+  color: #d94b4b;
+  font-weight: 600;
+}
+
+/* Contenido principal */
+.main {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 18px;
+  box-sizing: border-box;
+}
+
+/* Tarjeta de login pastel rosado */
+.login-card {
+  width: min(420px, 94%);
+  background: linear-gradient(180deg, #ffe3ec 0%, #ffdbe7 100%);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  box-shadow: 0 12px 32px rgba(246,198,203,0.18);
+  border: 1px solid rgba(200,160,170,0.18);
+  backdrop-filter: blur(2px);
+}
+
+/* Título de la tarjeta */
+.login-card h2 {
+  margin: 0 0 16px 0;
+  font-size: 24px;
+  color: #d94b4b;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* Controles del formulario */
+.form-row { 
+  margin-bottom: 14px; 
+}
+
+.form-row label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: #7b3f43;
+}
+
+/* Estilos para campos de Django */
+input[type="text"], 
+input[type="password"], 
+input[type="email"],
+#id_username,
+#id_password {
+  color: #111;
+  background: rgba(255,255,255,0.98);
+  border: 1px solid #f6c6cb;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Placeholder */
+input::placeholder {
+  color: #9b8a8f;
+}
+
+/* Focus en inputs */
+input:focus {
+  box-shadow: 0 4px 14px rgba(170,110,120,0.12);
+  border-color: var(--muted-rose);
+}
+
+/* Botón iniciar sesión en rojo pastel */
+.btn {
+  background: linear-gradient(90deg, #d94b4b 60%, #f6c6cb 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(217,75,75,0.13);
+  border: none;
+  transition: all 0.3s;
+}
+
+.btn:hover {
+  background: #c43e3e;
+  box-shadow: 0 12px 28px rgba(217,75,75,0.22);
+}
+
+/* Link secundario */
+.btn-ghost {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  color: #8b5a60;
+  text-decoration: underline;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.btn-ghost:hover {
+  color: #7b3f43;
+}
+
+/* Footer de la tarjeta */
+.login-card .meta {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #6b4e50;
+  text-align: center;
+}
+
+/* Alertas para mensajes de Django */
+.alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.alert-error {
+  background: rgba(220, 53, 69, 0.1);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  color: #721c24;
+}
+
+.alert-success {
+  background: rgba(40, 167, 69, 0.1);
+  border: 1px solid rgba(40, 167, 69, 0.3);
+  color: #155724;
+}
+
+.alert-info {
+  background: rgba(23, 162, 184, 0.1);
+  border: 1px solid rgba(23, 162, 184, 0.3);
+  color: #0c5460;
+}
+
+/* Errores de validación */
+.error {
+  color: #d94b4b;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Estilos responsive */
+@media (max-width: 720px) {
+  .site-nav { 
+    padding: 10px 8px; 
+    grid-template-columns: 44px 1fr 90px; 
+  }
+  .site-nav .title { 
+    font-size: 16px; 
+  }
+  .site-nav .logo img { 
+    width: 36px; 
+    height: 36px; 
+  }
+  .site-nav .welcome {
+    font-size: 13px;
+    padding: 4px 8px;
+  }
+  .login-card { 
+    padding: 16px 8px; 
+  }
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-card .form-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-card .form-row label {
+  align-self: flex-start;
+  margin-left: 8px;
+}
+
+.login-card input[type="text"],
+.login-card input[type="password"],
+.login-card input[type="email"],
+.login-card #id_username,
+.login-card #id_password {
+  width: 90%;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* Nueva sección para el dashboard */
+.dashboard-row {
+  display: block;
+  margin: 2rem auto;
+  max-width: 600px;
+  padding: 2rem 2.5rem;
+  background: none; /* <--- */
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--shadow-soft, 0 10px 30px rgba(12, 12, 12, 0.705));
+}
+
+.dashboard-row h2 {
+  color: var(--accent-red, #d94b4b);
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+.dashboard-row p {
+  color: #6c3a3a;
+  font-size: 1.1rem;
+  margin: 0.7rem 0;
+  text-align: center;
+}
+
+.dashboard-row h3 {
+  color: var(--muted-rose, #F6C6CB);
+  font-size: 1.2rem;
+  margin-top: 2rem;
+  margin-bottom: 0.7rem;
+  text-align: center;
+}
+
+.dashboard-row ul {
+  background: #ffe3ed;
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  list-style: none;
+  margin: 0 auto 1rem auto;
+  max-width: 400px;
+}
+
+.dashboard-row ul li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f3c6d1;
+  color: var(--text-dark, #0b0b0b);
+  font-size: 1rem;
+  text-align: left;
+}
+
+.dashboard-row ul li:last-child {
+  border-bottom: none;
+}
+
+.dashboard-card {
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(12,12,12,0.10);
+  padding: 2rem 1.5rem;
+  min-height: 120px;
+}
+
+.dashboard-card h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.dashboard-card ul {
+  background: #ffe3ed;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  list-style: none;
+  margin: 0;
+}
+
+.dashboard-card ul li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #f3c6d1;
+  color: #6c3a3a;
+  font-size: 1rem;
+}
+
+.dashboard-card ul li:last-child {
+  border-bottom: none;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 2rem auto;
+}
+
+.dashboard-card:nth-child(1) {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  background: #ffe3ed;
+}
+
+.dashboard-card:nth-child(2) {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  background: #dbeeff;
+}
+
+.dashboard-card:nth-child(3) {
+  grid-column: 1 / 3;
+  grid-row: 2 / 3;
+  justify-self: center;
+  background: #f3eaff;
+  width: 60%;
+}
+
+.dashboard-card:nth-child(4) {
+  grid-column: 1 / 3;
+  grid-row: 3 / 4;
+  background: #ffe3ed;
+  margin-top: 1rem;
+  width: 90%;
+}
+
+/* Nueva sección del dashboard */
+.dashboard-layout {
+  display: flex;
+  min-height: 80vh;
+}
+
+.sidebar {
+  background: #ece7f6d3;
+  width: 220px;
+  padding: 2rem 1rem;
+  border-radius: 22px 0 0 22px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sidebar-header {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #6c3a8c;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar nav ul li {
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 10px;
+  color: #6c3a8c;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sidebar nav ul li.active,
+.sidebar nav ul li:hover {
+  background: #fff;
+  color: #d94b4b;
+}
+
+.dashboard-main {
+  flex: 1;
+  padding: 2rem 2.5rem;
+}
+
+.dashboard-main h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2d3a4a;
+  margin-bottom: 2rem;
+}
+
+.dashboard-cards {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.dashboard-card {
+  flex: 1;
+  background: #fff6f6;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 180px;
+}
+
+.dashboard-card.pink {
+  background: #ffe3ed;
+}
+
+.dashboard-card.purple {
+  background: #ece7f6;
+}
+
+.dashboard-card.blue {
+  background: #e3f6f6;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2d3a4a;
+  margin-bottom: 0.7rem;
+  text-align: center;
+}
+
+.card-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2d3a4a;
+  margin-bottom: 0.7rem;
+}
+
+.card-icon {
+  font-size: 2rem;
+  color: #d94b4b;
+  margin-top: 0.5rem;
+}

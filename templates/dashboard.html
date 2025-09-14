@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-user">🍬 CONFETERÍA</span>
+    </div>
+    <nav>
+      <ul>
+        <li class="active">Ventas</li>
+        <li>Compras</li>
+        <li>Inventario</li>
+        <li>Producción</li>
+        <li>Informes</li>
+        <li>Administración</li>
+      </ul>
+    </nav>
+  </aside>
+  <main class="dashboard-main">
+    <h1>Panel de control</h1>
+    <div class="dashboard-cards">
+      <div class="dashboard-card pink">
+        <a href="{% url 'pendientes' %}" class="card-link">
+          <span class="card-title">PEDIDOS PENDIENTES</span>
+          <span class="card-value">{{ pedidos_pendientes }}</span>
+          <div class="card-icon">📊</div>
+        </a>
+      </div>
+      <div class="dashboard-card purple">
+        <span class="card-title">BAJO STOCK</span>
+        <span class="card-value">{{ bajo_stock }}</span>
+        <div class="card-icon">📉</div>
+      </div>
+      <div class="dashboard-card blue">
+        <span class="card-title">VENTAS DIARIAS</span>
+        <span class="card-value">0</span> <!-- ventas_diarias, por ahora fijo -->
+        <div class="card-icon">📈</div>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}

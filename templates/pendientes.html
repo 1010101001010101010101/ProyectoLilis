@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="dashboard-card pink" style="max-width:480px; margin:2rem auto;">
+    <h2 class="card-title" style="text-align:center;">Productos pendientes</h2>
+    <ul style="list-style:none; padding:0;">
+      {% for inv in productos_pendientes %}
+        <li style="background:#ffe3ed; color:#6c3a3a; font-size:1.1rem; margin-bottom:0.7rem; padding:0.8rem 1rem; border-radius:10px;">
+          {{ inv.producto.nombre }} - Cantidad: {{ inv.cantidad }}
+        </li>
+      {% empty %}
+        <li style="background:#ffe3ed; color:#6c3a3a; font-size:1.1rem; padding:0.8rem 1rem; border-radius:10px;">
+          No hay productos pendientes
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}
